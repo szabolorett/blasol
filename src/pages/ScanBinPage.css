@@ -59,11 +59,18 @@
   pointer-events: none;
 }
 
-.bin-grid__card {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
+.bin-grid__cell--unknown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pink);
+}
+
+.bin-grid__mark {
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: -0.55px;
+  color: var(--navy-dark);
 }
 
 .bin-camera-rail {

@@ -86,8 +86,8 @@ export default function ScanBinPage() {
                     onToggle={() => toggleFlip(index)}
                   />
                 ) : (
-                  <div key={index} className="bin-grid__cell" aria-hidden="true">
-                    <img src={ASSETS.scanBinCard} alt="" className="bin-grid__card" />
+                  <div key={index} className="bin-grid__cell bin-grid__cell--unknown" aria-hidden="true">
+                    <span className="bin-grid__mark font-display">?</span>
                   </div>
                 ),
               )}

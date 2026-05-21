@@ -12,29 +12,11 @@ import { ASSETS } from '../assets/figmaAssets'
 import { getProfileFirstName, loadProfilePhoto } from '../utils/profileStorage'
 import './MainPage.css'
 
-const DANISH_NICKNAMES = [
-  'mads',
-  'freja',
-  'mulle',
-  'tinne',
-  'bassen',
-  'pelle',
-  'mik',
-  'trunte',
-  'noller',
-  'sussi',
+const LEADERBOARD = [
+  { name: 'mads', progress: 85, avatar: ASSETS.avatar1 },
+  { name: 'freja', progress: 75, avatar: ASSETS.avatar2 },
+  { name: 'mulle', progress: 60, avatar: ASSETS.avatar3 },
 ]
-
-function pickRandomLeaders() {
-  const names = [...DANISH_NICKNAMES].sort(() => Math.random() - 0.5).slice(0, 3)
-  const progresses = [85, 75, 60]
-  const avatars = [ASSETS.avatar1, ASSETS.avatar2, ASSETS.avatar3]
-  return names.map((name, index) => ({
-    name,
-    progress: progresses[index],
-    avatar: avatars[index],
-  }))
-}
 
 export default function MainPage() {
   const { points, maxPoints } = useUserPoints()
@@ -43,7 +25,7 @@ export default function MainPage() {
   const [leaderboardOpen, setLeaderboardOpen] = useState(false)
   const [firstName, setFirstName] = useState(getProfileFirstName)
   const [profilePhoto, setProfilePhoto] = useState(loadProfilePhoto)
-  const [leaders] = useState(pickRandomLeaders)
+  const [leaders] = useState(LEADERBOARD)
 
   useEffect(() => {
     setFirstName(getProfileFirstName())
